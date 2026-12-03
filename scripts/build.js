@@ -5,7 +5,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const output = path.join(root, 'public');
 mkdirSync(output, { recursive: true });
-for (const file of ['index.html', 'style.css', 'app.js', 'resume.pdf']) {
+for (const file of ['index.html', 'style.css', 'app.js']) {
   if (existsSync(path.join(root, file))) {
     copyFileSync(path.join(root, file), path.join(output, file));
   }

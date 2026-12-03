@@ -37,7 +37,7 @@
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 	<link rel="preload" as="image" href="./images/portrait.webp" fetchpriority="high">
 	<link rel="stylesheet" href="style.css">
 
@@ -56,7 +56,6 @@
 		<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
 		<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
 		<symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/></symbol>
-		<symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></symbol>
 		<symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4 20-7zM22 2 11 13"/></symbol>
 		<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
 		<symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></g></symbol>
@@ -84,9 +83,6 @@
 					<li><a href="#education">Education</a></li>
 					<li><a href="#contact">Contact</a></li>
 				</ul>
-				<a href="https://www.linkedin.com/in/semihbceylan/" class="btn btn-small btn-primary js-resume" target="_blank" rel="noopener">
-					<svg class="icon"><use href="#i-down"/></svg>Resume
-				</a>
 			</div>
 		</nav>
 	</header>
@@ -95,12 +91,11 @@
 		<!-- Hero -->
 		<section id="home" class="hero container">
 			<div class="hero-text">
-				<p class="status"><span class="status-dot"></span>Open to new opportunities</p>
 				<h1>Semih B. Ceylan</h1>
 				<p class="hero-tagline">Software engineer building AI agents, computer vision pipelines and full-stack apps.</p>
 				<p class="hero-bio">
 					I've built agentic coding tools at Softtech, processed 20+&nbsp;TB of imagery with computer vision at ITU,
-					and published a Chrome extension used by 20,000+ people. Big on learning, faster on building.
+					and published a Chrome extension used by 30,000+ people. Big on learning, faster on building.
 				</p>
 
 				<div class="hero-actions">
@@ -244,9 +239,9 @@
 
 			<div class="project-grid featured">
 				<article class="project-card reveal">
-					<div class="project-thumb contain"><img src="./images/portfolio/thumbs/disable-ai-mode-thumbnail.webp" width="440" height="280" alt="Disable AI Mode &amp; AI Overview extension" loading="lazy" decoding="async"></div>
+					<div class="project-thumb contain"><img src="./images/portfolio/thumbs/disable-ai-mode-tile.webp" width="440" height="280" alt="Disable AI Mode &amp; AI Overview extension" loading="lazy" decoding="async"></div>
 					<div class="project-body">
-						<p class="badge">20,000+ users · <svg class="icon star"><use href="#i-star"/></svg>4.8</p>
+						<div class="badges"><p class="badge">30,000+ users · <svg class="icon star"><use href="#i-star"/></svg>4.8</p><p class="badge">Browser extension</p></div>
 						<h3>Disable AI Mode &amp; AI Overview</h3>
 						<p>Removes AI Mode and AI Overviews from Google Search.</p>
 						<ul class="tags"><li>JavaScript</li><li>Chrome Extensions</li></ul>
@@ -264,7 +259,46 @@
 						<p>Cross-platform React Native app with Firebase Authentication, real-time Firestore messaging and multiple AI chatbot personas. Node.js/Express backend integrating third-party APIs, deployed on Google Cloud Run with GitHub Actions CI/CD.</p>
 						<ul class="tags"><li>React Native</li><li>TypeScript</li><li>Firebase</li><li>Node.js</li><li>Cloud Run</li></ul>
 						<div class="project-links">
+							<a href="https://attraquest.vercel.app" target="_blank" rel="noopener">Live app <svg class="icon"><use href="#i-arrow"/></svg></a>
 							<a href="https://github.com/semihbceylan/attraquest" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> Source code</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="project-card reveal">
+					<div class="project-thumb"><img src="./images/portfolio/thumbs/atlas-clone.webp" width="1200" height="600" alt="Atlas Clone trading terminal with candlestick chart, positions and watchlist" loading="lazy" decoding="async"></div>
+					<div class="project-body">
+						<p class="badge">Frontend · Trading UI</p>
+						<h3>Atlas Clone</h3>
+						<p>Independent trading-terminal study inspired by Midas Atlas. Streaming candlestick charts with drawing tools, a draggable and resizable widget workspace, watchlists and simulated orders. Not affiliated with Midas.</p>
+						<ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Redux</li><li>Lightweight Charts</li></ul>
+						<div class="project-links">
+							<a href="https://atlas-clone-flax.vercel.app" target="_blank" rel="noopener">Live demo <svg class="icon"><use href="#i-arrow"/></svg></a>
+							<a href="https://github.com/semihbceylan/atlas-clone" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> Source code</a>
+						</div>
+					</div>
+				</article>
+
+				<article class="project-card reveal">
+					<div class="project-thumb"><img src="./images/portfolio/thumbs/auto-flip-tycoon.webp" width="1200" height="600" alt="Auto Flip Tycoon garage, market and vehicle details screens" loading="lazy" decoding="async"></div>
+					<div class="project-body">
+						<p class="badge">In development</p>
+						<h3>Auto Flip Tycoon</h3>
+						<p>Portrait mobile car-flipping tycoon game in Unity 6. Modular systems for vehicle generation, condition-based valuation, inspections, repairs, buyer offers, garage management and progression.</p>
+						<ul class="tags"><li>Unity 6</li><li>C#</li><li>Game Systems</li></ul>
+					</div>
+				</article>
+
+				<article class="project-card reveal">
+					<div class="project-thumb"><img src="./images/portfolio/thumbs/just-talk.webp" width="1200" height="600" alt="Just Talk Turkish voice chat landing page" loading="lazy" decoding="async"></div>
+					<div class="project-body">
+						<p class="badge">AI · Voice</p>
+						<h3>Just Talk</h3>
+						<p>Hands-free Turkish voice chat. Browser speech recognition feeds an OpenRouter model, and replies are spoken by EMA Lightning text-to-speech running on the visitor's device via WebGPU, with a WASM fallback.</p>
+						<ul class="tags"><li>Next.js</li><li>WebGPU</li><li>ONNX</li><li>OpenRouter</li></ul>
+						<div class="project-links">
+							<a href="https://just-talk-voice.vercel.app" target="_blank" rel="noopener">Live site <svg class="icon"><use href="#i-arrow"/></svg></a>
+							<a href="https://github.com/semihbceylan/local-voice-agent" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> Source code</a>
 						</div>
 					</div>
 				</article>
@@ -279,16 +313,6 @@
 						<div class="project-links">
 							<a href="https://github.com/semihbceylan/harvesting-knowledge" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> Source code</a>
 						</div>
-					</div>
-				</article>
-
-				<article class="project-card reveal">
-					<div class="project-thumb"><img src="./images/portfolio/thumbs/autoflip-tycoon.webp" width="1200" height="600" alt="AutoFlip Tycoon garage, market and vehicle details screens" loading="lazy" decoding="async"></div>
-					<div class="project-body">
-						<p class="badge">In development</p>
-						<h3>AutoFlip Tycoon</h3>
-						<p>Portrait mobile car-flipping tycoon game in Unity 6. Modular systems for vehicle generation, condition-based valuation, inspections, repairs, buyer offers, garage management and progression.</p>
-						<ul class="tags"><li>Unity 6</li><li>C#</li><li>Game Systems</li></ul>
 					</div>
 				</article>
 			</div>

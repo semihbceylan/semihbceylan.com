@@ -75,22 +75,6 @@ if ('IntersectionObserver' in window) {
 }
 
 // ------------------------------------------
-// Resume: if resume.pdf is uploaded next to index.html, link to it.
-// Otherwise the button keeps pointing to LinkedIn.
-// ------------------------------------------
-fetch('resume.pdf', { method: 'HEAD' })
-	.then(res => {
-		const type = res.headers.get('content-type') || '';
-		if (!res.ok || !type.includes('pdf')) return;
-		document.querySelectorAll('.js-resume').forEach(a => {
-			a.href = 'resume.pdf';
-			a.setAttribute('download', 'Semih_B_Ceylan_Resume.pdf');
-			a.removeAttribute('target');
-		});
-	})
-	.catch(() => {});
-
-// ------------------------------------------
 // Footer year
 // ------------------------------------------
 const yearEl = document.getElementById('year');
