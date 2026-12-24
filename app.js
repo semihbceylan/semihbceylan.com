@@ -153,3 +153,37 @@ if (form) {
 		}
 	});
 }
+
+// ------------------------------------------
+// Light / dark theme
+// ------------------------------------------
+const themeToggle = document.querySelector('.theme-toggle');
+
+function applyTheme(theme) {
+	document.documentElement.dataset.theme = theme;
+	const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+	themeToggle.setAttribute('aria-label', label);
+	themeToggle.title = label;
+	document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#131416' : '#ffffff';
+}
+
+// Cross-fade the whole page at once so the switch doesn't flash.
+// A fade has no movement, so it also runs with reduced motion on.
+function fadeToTheme(theme) {
+	if (document.startViewTransition) document.startViewTransition(() => applyTheme(theme));
+	else applyTheme(theme);
+}
+
+applyTheme(document.documentElement.dataset.theme);
+themeToggle.addEventListener('click', () => {
+	const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+	fadeToTheme(next);
+	try { localStorage.setItem('theme', next); } catch (e) {}
+});
+
+// Until the visitor picks a theme, keep following the browser setting
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+	let saved = null;
+	try { saved = localStorage.getItem('theme'); } catch (err) {}
+	if (!saved) fadeToTheme(e.matches ? 'dark' : 'light');
+});
